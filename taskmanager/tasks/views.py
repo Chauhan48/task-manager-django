@@ -1,7 +1,5 @@
-from django.shortcuts import render
 from rest_framework.response import Response
 from .models import Task
-from django.views.decorators.csrf import csrf_exempt
 import json
 from .serializers import TaskSerializer
 from rest_framework.decorators import api_view
@@ -13,7 +11,6 @@ def getTasks(request):
     return Response(serializer.data)
 
 @api_view(['POST'])
-@csrf_exempt
 def createTask(request):
     serializer = TaskSerializer(data=request.data)
 
