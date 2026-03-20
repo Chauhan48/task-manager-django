@@ -3,5 +3,5 @@ from .views import getTasks, createTask
 
 urlpatterns = [
     path('tasks/', getTasks),
-    path('tasks/create', createTask)
+    path('tasks/create/', createTask)
 ]
