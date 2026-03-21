@@ -72,6 +72,48 @@ python manage.py runserver
 | POST   | /api/token/         | Login         |
 | POST   | /api/token/refresh/ | Refresh token |
 
+### Register
+
+```http
+POST /api/register/
+```
+
+Body:
+
+```json
+{
+  "username": "user1",
+  "password": "123456"
+}
+```
+
+---
+
+### Login
+
+```http
+POST /api/token/
+```
+
+Response:
+
+```json
+{
+  "access": "ACCESS_TOKEN",
+  "refresh": "REFRESH_TOKEN"
+}
+```
+
+---
+
+### Use Token
+
+Add header to all protected APIs:
+
+```http
+Authorization: Bearer ACCESS_TOKEN
+```
+
 ### Tasks
 | Method | Endpoint         | Description     |
 | ------ | ---------------- | --------------- |
@@ -80,3 +122,51 @@ python manage.py runserver
 | GET    | /api/tasks/<id>/ | Get single task |
 | PUT    | /api/tasks/<id>/ | Update task     |
 | DELETE | /api/tasks/<id>/ | Delete task     |
+
+### Get all tasks
+
+```http
+GET /api/tasks/
+```
+
+---
+
+### Create task
+
+```http
+POST /api/tasks/
+```
+
+Body:
+
+```json
+{
+  "title": "Task 1",
+  "description": "Test task",
+  "completed": false
+}
+```
+
+---
+
+### Get single task
+
+```http
+GET /api/tasks/<id>/
+```
+
+---
+
+### Update task
+
+```http
+PUT /api/tasks/<id>/
+```
+
+---
+
+### Delete task
+
+```http
+DELETE /api/tasks/<id>/
+```
